@@ -1,1 +1,148 @@
+# LegalMind AI ⚖️
+
+An AI-powered legal document analysis platform built for junior legal professionals who need to extract insights from case documents without spending hours reading manually.
+
+Upload a legal document, ask questions in plain English, and get cited answers instantly.
+
+---
+
+## The Problem
+
+Junior advocates spend hours manually reading through case files, contracts, and policy documents to find specific clauses or precedents. LegalMind AI reduces that to seconds.
+
+---
+
+## Features
+
+- 📄 **Document Upload** — Upload PDF legal documents (contracts, HR policies, compliance docs)
+- 🤖 **Multi-Agent RAG Pipeline** — Three specialized agents (Extractor → Analyzer → Summarizer) orchestrated via LangGraph
+- 💬 **Question Answering** — Ask questions about uploaded documents with cited chunk-level answers
+- 🌐 **General Legal Questions** — Falls back to LLM general knowledge with clear disclaimer when answer isn't in documents
+- 🔐 **JWT Authentication** — Register/login with role-based access control
+- 📊 **Audit Logging** — Every query logged to MongoDB with question, answer, and user
+- ⚡ **Redis Caching** — Repeated questions served instantly from cache
+- 🐳 **Docker Compose** — Full stack runs with a single command
+
+---
+
 Currently uses FastAPI BackgroundTasks. At scale, migrate to Celery + Redis queue.
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js |
+| Backend | FastAPI (Python) |
+| AI Orchestration | LangGraph + LangChain |
+| LLM | Groq (llama-3.3-70b) |
+| Embeddings | HuggingFace (all-MiniLM-L6-v2) |
+| Vector Store | ChromaDB |
+| Cache | Redis |
+| Audit Logs | MongoDB |
+| Auth DB | PostgreSQL + SQLAlchemy |
+| Containerization | Docker Compose |
+
+---
+
+## Multi-Agent Architecture
+User Question
+↓
+ExtractorAgent → Retrieves relevant chunks from ChromaDB
+↓
+AnalyzerAgent → Checks each clause against policy documents
+↓
+SummarizerAgent → Produces final conflict analysis report
+↓
+Final Report
+
+
+Conditional routing handles fallback:
+- **No relevant chunks found** → GENERAL (LLM knowledge + disclaimer) or UNANSWERABLE
+- **No findings** → Skip summarizer, return early
+
+---
+
+## Getting Started
+
+### Prerequisites
+- Docker + Docker Compose
+- Groq API key (free at groq.com)
+
+### Run the full stack
+
+```bash
+git clone https://github.com/yourusername/legalmind-ai.git
+cd legalmind-ai
+cp .env.example .env   # add your API keys
+docker-compose up -d
+Backend runs at http://localhost:8000  
+Frontend runs at http://localhost:3000
+
+### Environment Variables
+
+Create a .env file in backend/app/:
+
+GROQ_API_KEY=your_key_here
+GROQ_MODEL_ID=llama-3.3-70b-versatile
+POSTGRES_URL=postgresql://postgres:yourpassword@legalmind_postgres:5432/legalmind
+MONGO_URL=mongodb://legalmind_mongo:27017
+REDIS_HOST=legalmind_redis
+SECRET_KEY=your_secret_key
+---
+
+## Project Structure
+```
+
+legalmind-ai/
+├── backend/
+│ ├── app/
+│ │ ├── api/routes/ # FastAPI endpoints
+│ │ ├── rag/ # LangGraph agents + RAG pipeline
+│ │ ├── db/ # PostgreSQL + MongoDB connections
+│ │ └── main.py
+│ ├── Dockerfile
+│ └── requirements.txt
+├── frontend/ # Next.js app
+└── docker-compose.yml
+
+
+---
+
+## Author
+
+Umar Farooq — Backend Engineer  
+[LinkedIn](https://linkedin.com/in/yourprofile) · [GitHub](https://github.com/yourusername)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
