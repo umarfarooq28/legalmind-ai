@@ -1,0 +1,1 @@
+Currently uses FastAPI BackgroundTasks. At scale, migrate to Celery + Redis queue.
